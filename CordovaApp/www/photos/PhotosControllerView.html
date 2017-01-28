@@ -1,0 +1,19 @@
+<header class="bar bar-nav">
+    <a class="icon icon-left-nav pull-left" href="#/">       
+    </a>
+    <h1 class="title">{{album.title}}</h1>
+  </header>
+
+  <div class="content">
+  <div class="slider" id="mySlider">
+  <div class="slide-group">
+    <div class="slide" ng-repeat="photo in album.photos">
+      <img src='{{rootpath}}{{album.albumpath}}/{{photo.filename}}'>
+      <span class="slide-text">
+        <span class="icon icon-left-nav"></span>
+        Slide me
+      </span>
+    </div>
+  </div>
+</div>
+  </div>
