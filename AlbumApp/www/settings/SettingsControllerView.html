@@ -1,0 +1,37 @@
+<header class="bar bar-nav">
+  <a class="icon icon-left-nav pull-left" href="#/" ng-hide="intro" >
+  </a>
+  <h1 class="title">Settings</h1>
+</header>
+  <div class="content">
+    <div class="form-wrapper">
+      <form name="settingsForm">
+    	  <div class="input-group">
+            <div class="input-row">
+              <span class="badge badge-negative errormsg" ng-show="intro">Please update your credential. They are missing or invalid.</span>
+            </div>
+    	    <div class="input-row"> 
+    	      <label>Username</label>
+    	      <input type="text" id="usernametxt" placeholder="your username" name='username' ng-model="username" required>
+              <span class="badge badge-negative errormsg" ng-show="settingsForm.username.$touched && settingsForm.username.$invalid">The username is required.</span>
+    	    </div>
+    	    <!--<div class="input-row">
+    	      <label>Email</label>
+              <input type="email" id="emailtxt" placeholder="your@email.com" name="email" ng-model="email" required>
+              <span class="badge badge-negative errormsg" ng-show="settingsForm.email.$touched && settingsForm.email.$error.required">The email is required.</span>
+              <span class="badge badge-negative errormsg" ng-show="settingsForm.email.$touched && settingsForm.email.$error.email">The email is not valid.</span>
+    	    </div>-->
+    	    <div class="input-row">
+    	      <label>Password</label>
+    	      <input type="password" id="passwordtxt" placeholder="your password" name="password" ng-model="password" required>
+              <span class="badge badge-negative errormsg" ng-show="settingsForm.password.$touched && settingsForm.password.$invalid">The password is required.</span>
+    	    </div>
+    	  </div>
+        <br/>
+          <!--settingsForm.email.$dirty && settingsForm.email.$invalid ||-->
+        <input type="submit" class="btn btn-block" id="savebtn" ng-disabled="settingsForm.username.$dirty && settingsForm.username.$invalid ||  
+  settingsForm.password.$dirty && settingsForm.password.$invalid" value='Submit' >
+    	</form>
+    </div>
+	
+  </div>
