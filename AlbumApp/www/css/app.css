@@ -1,7 +1,3 @@
-.slider {
-    /*background-color: #fff;*/
-}
-
 .slider, .slide-group {
   margin-bottom: 0;
   width: 100%;
@@ -151,4 +147,16 @@
   margin-left: 35%;
   margin-bottom: 1%;
   border: 0;
+}
+
+.input-row .rightlabel{
+  float: right;
+  width: 65%;
+  padding-left: 0;
+  margin-bottom: 0;
+  border: 0;
+}
+.input-row .toggle {
+margin-top: 3px;
+margin-left: 15px;
 }

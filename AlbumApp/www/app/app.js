@@ -7,16 +7,13 @@ albumsApp.run(function($window, $rootScope) {
           $rootScope.online = false;
         });
       }, false);
-
       $window.addEventListener("online", function() {
         $rootScope.$apply(function() {
           $rootScope.online = true;
         });
       }, false);
-
       function onDeviceReady() {
-          console.log('online: '  + $rootScope.online)
-          if ($rootScope.online == false) {
+          if ($rootScope.online === false) {
               navigator.notification.alert(
             'Not internet connection',  // message
             alertDismissed,         // callback
@@ -24,39 +21,32 @@ albumsApp.run(function($window, $rootScope) {
             'OK'                  // buttonName
         );
           }
-
-          function onSuccess(heading) {
-              console.log('Heading: ' + heading.magneticHeading);
-          };
-
-          function onError(compassError) {
-              console.log('Compass error: ' + compassError.code);
-          };
-
-          var options = {
-              frequency: 3000
-          }; // Update every 3 seconds
-
-          //var watchID = navigator.compass.watchHeading(onSuccess, onError, options);
       }
-
       function alertDismissed() {
-          // do something
+          if (navigator.app) {
+              navigator.app.exitApp();
+          }
+          else if (navigator.device) {
+              navigator.device.exitApp();
+          }
+          else {
+              window.close();
+          }
       }
 
       document.addEventListener("deviceready", onDeviceReady, true);
-     // document.addEventListener("deviceready", function () {
-     //     alert("123");
-     // }, true);
       
        var localStorage = window.localStorage;
        $rootScope.username = localStorage.getItem("username");
        $rootScope.password = localStorage.getItem("password");
        //$rootScope.email = localStorage.getItem("email");
-       //https://192.168.2.77/photoalbum
-       //http://192.168.2.77:8090/photoalbum
-       //http://localhost:8084/Projet1
-       $rootScope.rootpath = "https://192.168.2.77/photoalbum";
+       $rootScope.local = localStorage.getItem("localip") ? localStorage.getItem("localip") : false;
+
+       $rootScope.httprootpath = "https://[ip]/photoalbum";
+       $rootScope.wsrootpath = "wss://[ip]/wsphotoalbum/wsAlbums";
+       $rootScope.localip = "192.168.2.77";
+       $rootScope.remoteip = "198.200.123.214";
+
 
  
 });

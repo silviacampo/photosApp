@@ -26,6 +26,12 @@
     	      <input type="password" id="passwordtxt" placeholder="your password" name="password" ng-model="password" required>
               <span class="badge badge-negative errormsg" ng-show="settingsForm.password.$touched && settingsForm.password.$invalid">The password is required.</span>
     	    </div>
+            <div class="input-row">   
+                <label class="rightlabel">At Silvia's</label>             
+                <div ng-class="{true: 'toggle active', false: 'toggle'}[local]" id="localtoggle">
+                    <div class="toggle-handle"></div>
+                </div>                
+            </div>
     	  </div>
         <br/>
           <!--settingsForm.email.$dirty && settingsForm.email.$invalid ||-->

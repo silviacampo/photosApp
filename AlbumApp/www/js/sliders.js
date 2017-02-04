@@ -133,7 +133,7 @@
 
   var onResize = function () {
       slider = getSlider(document.getElementsByTagName('img')[0]);
-      sliderWidth = slider.offsetWidth;
+      if (slider) { sliderWidth = slider.offsetWidth; }
       if (!slider || isScrolling) {
           return;
       }

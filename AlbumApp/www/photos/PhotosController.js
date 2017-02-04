@@ -13,7 +13,7 @@ init();
     function init(){
         var id = $routeParams.albumId;
        var selalbum = jQuery.grep($scope.Albums, function(album) {
-    return album.id == id;
+    return album.id === id;
 });
         $scope.album = selalbum[0]; 
     }

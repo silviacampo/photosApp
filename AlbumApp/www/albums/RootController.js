@@ -1,7 +1,5 @@
 albumsApp.controller('RootController', function($scope, $rootScope, $timeout, albumsFactory, sharedDataEventHub) {
 
-  $scope.rootpath = $rootScope.rootpath;
-
   $scope.Albums = [];
   $scope.pageClass = 'page-home';
   $scope.chunks = 10;
@@ -10,7 +8,7 @@ albumsApp.controller('RootController', function($scope, $rootScope, $timeout, al
 
   $("#morebtn").click(clickMore);
 
-  if ($rootScope.online == true) {
+  if ($rootScope.online === true) {
       init();
   }
   else {
@@ -19,7 +17,8 @@ albumsApp.controller('RootController', function($scope, $rootScope, $timeout, al
 
 
   function init() {
-    getAlbums();
+      getAlbums();
+      $scope.rootpath = $rootScope.rootpath;
   }
   
   function clickMore() {
@@ -27,16 +26,21 @@ albumsApp.controller('RootController', function($scope, $rootScope, $timeout, al
     $scope.queryto += $scope.chunks;
     getAlbums();
   }
-  var timeout = "";
+
+
+  $scope.$on("$destroy", function () {
+      $timeout.cancel($scope.timeout);
+  });
+
   function getAlbums() {
       albumsFactory.getAlbums($scope.queryfrom, $scope.queryto, function(data) {
-          $timeout.cancel(timeout);
-          if (data.success == "true"){
+          $timeout.cancel($scope.timeout);
+          if (data.success === "true"){
               $scope.Albums = jQuery.unique($scope.Albums.concat(data.albums));
               //sharedDataEventHub.changeData($scope.Albums);
               $rootScope.Albums = $scope.Albums;
           }
-          else if (data.error == "wrongCredentials")
+          else if (data.error === "wrongCredentials")
           {
               $rootScope.wrongCredentials = true;
               window.location = "#/settings";
@@ -47,9 +51,11 @@ albumsApp.controller('RootController', function($scope, $rootScope, $timeout, al
           }
           $scope.ready = true;  
       });
-      timeout = $timeout(function () {
-          $scope.error = true;
-          $scope.ready = true;
+      $scope.timeout = $timeout(function () {
+          if ($scope.ready !== true) {
+              $scope.error = true;
+              $scope.ready = true;
+          }
       }, 30000);
     
   }
