@@ -7,8 +7,8 @@
 <div class="content">
     <div class="slider" id="mySlider">
         <div class="slide-group">
-            <div class="slide" ng-repeat="photo in album.photos">
-                <img src='{{rootpath}}{{album.albumpath}}/{{photo.filename}}'>
+            <div class="slide" ng-repeat="photo in album.photos" after-repeat>
+                <img src='{{rootpath}}{{album.albumpath}}/{{photo.filename}}' class="contain-img">
                 <span class="slide-text">
                     <span class="icon icon-left-nav"></span>
                     Slide me

@@ -19,4 +19,18 @@ init();
     }
 });
 
+albumsApp.directive('afterRepeat', function () {
+    return function (scope, element, attrs) {
+        if (!Modernizr.objectfit) {
 
+            var $container = element,
+                    img = $container.find('img');
+                if (img) {
+                    img
+                      .removeClass('contain-img')
+                      .addClass('not-contain-img');
+                }
+
+        }
+    };
+});
