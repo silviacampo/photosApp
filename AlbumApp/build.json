@@ -6,13 +6,6 @@
       "alias": "silviaC",
       "password": "1665cou",
       "keystoreType": ""
-    },
-    "debug": {
-      "keystore": "D:\\Silvia\\Repos\\AlbumApp\\albumsApp-key.keystore",
-      "storePassword": "1665cou",
-      "alias": "silviaC",
-      "password": "1665cou",
-      "keystoreType": ""
     }
   }
  }
