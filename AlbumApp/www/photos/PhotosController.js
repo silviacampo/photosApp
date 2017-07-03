@@ -6,7 +6,7 @@ albumsApp.controller('PhotosController', function($scope,$rootScope, $routeParam
     //$scope.Albums = data;
 //});
     $scope.Albums = $rootScope.Albums;
-
+    $scope.isObjectFit = Modernizr.objectfit;
 init();
 
 
@@ -19,18 +19,19 @@ init();
     }
 });
 
-albumsApp.directive('afterRepeat', function () {
-    return function (scope, element, attrs) {
-        if (!Modernizr.objectfit) {
+//albumsApp.directive('afterRepeat', function () {
+//    return function (scope, element, attrs) {
+//        if (!Modernizr.objectfit) {
+//            var $container = element,
+//                    img = $container.find('img');
+//                if (img) {
+//                    img
+//                      .removeClass('contain-img')
+//                      .addClass('not-contain-img');
+//                }
 
-            var $container = element,
-                    img = $container.find('img');
-                if (img) {
-                    img
-                      .removeClass('contain-img')
-                      .addClass('not-contain-img');
-                }
+//        }
+//    };
+//}
 
-        }
-    };
-});
+//);

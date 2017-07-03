@@ -143,7 +143,7 @@
       slider.style['-webkit-transition-duration'] = '.2s';
       slider.style.webkitTransform = 'translate3d(' + offsetX + 'px,0,0)';
 
-      e = new CustomEvent('slide', {
+      var e = new CustomEvent('slide', {
           detail: { slideNumber: Math.abs(slideNumber) },
           bubbles: true,
           cancelable: true
