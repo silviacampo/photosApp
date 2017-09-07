@@ -45,7 +45,7 @@ albumsApp.run(function($window, $rootScope) {
        $rootScope.httprootpath = "https://[ip]/photoalbum";
        $rootScope.wsrootpath = "wss://[ip]/wsphotoalbum/wsAlbums";
        $rootScope.localip = "192.168.2.77";
-       $rootScope.remoteip = "23.91.248.233";
+       $rootScope.remoteip = "216.246.245.98";
 
 
  
