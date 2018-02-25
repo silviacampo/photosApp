@@ -22,7 +22,6 @@ albumsApp.factory('albumsFactory', function ($rootScope, $websocket) {
         var dataStream;
 
         var path = wsrootpath.replace("[ip]", ip);
-        console.log(path);
         dataStream = $websocket(path);
         dataStream.send(params);
         var rootpath = $rootScope.httprootpath;
