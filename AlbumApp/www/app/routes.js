@@ -1,8 +1,5 @@
 albumsApp.config(['$routeProvider',
      function($routeProvider) {
-       //if (window.localStorage.getItem("username")== undefined ||  
-       //window.localStorage.getItem("password")== undefined ||  
-       //window.localStorage.getItem("email")) go 
         $routeProvider
        .when('/',
         {
