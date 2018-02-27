@@ -43,7 +43,7 @@ albumsApp.run(function ($window, $rootScope) {
     $rootScope.local = localStorage.getItem("localip") ? localStorage.getItem("localip") : false;
 
     $rootScope.httprootpath = "https://[ip]/photoalbum";
-    $rootScope.wsrootpath = "wss://[ip]/wsphotoalbum/wsAlbums";
+    $rootScope.wsrootpath = "wss://[ip]/wsphotoalbum/wsAlbums?u=[username]&p=[password]";
     $rootScope.localip = "192.168.2.77";
     $rootScope.remoteip = "test.silviacampo.com";
 
