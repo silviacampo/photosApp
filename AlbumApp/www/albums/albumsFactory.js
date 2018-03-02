@@ -21,7 +21,6 @@ albumsApp.factory('albumsFactory', function ($rootScope, $websocket) {
         });
 
         this.dataStream.onMessage(function (message) {
-            console.log(message);
             callback(JSON.parse(message.data));
             });
     }

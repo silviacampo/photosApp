@@ -25,9 +25,13 @@ albumsApp.controller('RootController', function($scope, $rootScope, $timeout, al
       else {
           albumsFactory.connect(function (data) {
               $timeout.cancel($scope.timeout);
+              console.log(data);
               if (data.success === "true") {
-                  $scope.Albums = jQuery.unique($scope.Albums.concat(data.albums));
-                  $rootScope.Albums = $scope.Albums;
+                  if (data.albums && data.albums.length >0) {
+                      $scope.Albums = jQuery.unique($scope.Albums.concat(data.albums));
+                      $rootScope.Albums = $scope.Albums;
+                  }
+
               }
               else if (data.error === "wrongCredentials") {
                   missingSettings();
@@ -58,6 +62,7 @@ albumsApp.controller('RootController', function($scope, $rootScope, $timeout, al
 
   $scope.$on("$destroy", function () {
       $timeout.cancel($scope.timeout);
+      albumsFactory.disconnect();
   });
 
   function getAlbums() {
