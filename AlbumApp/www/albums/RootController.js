@@ -17,8 +17,32 @@ albumsApp.controller('RootController', function($scope, $rootScope, $timeout, al
 
 
   function init() {
-      getAlbums();
-      $scope.rootpath = $rootScope.rootpath;
+      var username = $rootScope.username;
+      var password = $rootScope.password;
+      if (!username || !password){
+          missingSettings();
+      }
+      else {
+          albumsFactory.connect(function (data) {
+              $timeout.cancel($scope.timeout);
+              if (data.success === "true") {
+                  $scope.Albums = jQuery.unique($scope.Albums.concat(data.albums));
+                  $rootScope.Albums = $scope.Albums;
+              }
+              else if (data.error === "wrongCredentials") {
+                  missingSettings();
+              }
+              else {
+                  $scope.error = true;
+              }
+              $scope.ready = true;
+          });
+
+          getAlbums();
+          $scope.rootpath = $rootScope.rootpath;
+      }
+
+
   }
   
   function clickMore() {
@@ -27,30 +51,17 @@ albumsApp.controller('RootController', function($scope, $rootScope, $timeout, al
     getAlbums();
   }
 
+  function missingSettings(){
+      $rootScope.wrongCredentials = true;
+      window.location = "#/settings";
+  }
 
   $scope.$on("$destroy", function () {
       $timeout.cancel($scope.timeout);
   });
 
   function getAlbums() {
-      albumsFactory.getAlbums($scope.queryfrom, $scope.queryto, function(data) {
-          $timeout.cancel($scope.timeout);
-          if (data.success === "true"){
-              $scope.Albums = jQuery.unique($scope.Albums.concat(data.albums));
-              //sharedDataEventHub.changeData($scope.Albums);
-              $rootScope.Albums = $scope.Albums;
-          }
-          else if (data.error === "wrongCredentials")
-          {
-              $rootScope.wrongCredentials = true;
-              window.location = "#/settings";
-          }
-          else
-          {
-              $scope.error = true;
-          }
-          $scope.ready = true;  
-      });
+      albumsFactory.getAlbums($scope.queryfrom, $scope.queryto);
       $scope.timeout = $timeout(function () {
           if ($scope.ready !== true) {
               $scope.error = true;
