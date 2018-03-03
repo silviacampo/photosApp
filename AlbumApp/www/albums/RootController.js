@@ -8,46 +8,39 @@ albumsApp.controller('RootController', function($scope, $rootScope, $timeout, al
 
   $("#morebtn").click(clickMore);
 
-  if ($rootScope.online === true) {
-      init();
-  }
-  else {
-      $scope.nointernet = true;
-  }
-
-
-  function init() {
-      var username = $rootScope.username;
-      var password = $rootScope.password;
-      if (!username || !password){
-          missingSettings();
-      }
-      else {
-          albumsFactory.connect(function (data) {
-              $timeout.cancel($scope.timeout);
-              console.log(data);
-              if (data.success === "true") {
-                  if (data.albums && data.albums.length >0) {
-                      $scope.Albums = jQuery.unique($scope.Albums.concat(data.albums));
-                      $rootScope.Albums = $scope.Albums;
-                  }
-
-              }
-              else if (data.error === "wrongCredentials") {
+  $rootScope.$watch('deviceReady', function (newVal) {
+      if (newVal) {
+          if ($rootScope.online === true) {
+              var username = $rootScope.username;
+              var password = $rootScope.password;
+              if (!username || !password) {
                   missingSettings();
               }
               else {
-                  $scope.error = true;
+                  if ($rootScope.refresh) {
+                      removeConnection();
+                      getConnection();
+                      getAlbums();
+                      $rootScope.refresh = false;
+                  }
+                  else {
+                      if (!albumsFactory.isConnected()) {
+                          getConnection();
+                          getAlbums();
+                      }
+                      else {
+                          $scope.Albums = $rootScope.Albums;
+                          $scope.ready = true;
+                      }
+                  }                  
+                  $scope.rootpath = $rootScope.rootpath;
               }
-              $scope.ready = true;
-          });
-
-          getAlbums();
-          $scope.rootpath = $rootScope.rootpath;
+          }
+          else {
+              $scope.nointernet = true;
+          }
       }
-
-
-  }
+  });
   
   function clickMore() {
     $scope.queryfrom = $scope.queryto;
@@ -62,7 +55,6 @@ albumsApp.controller('RootController', function($scope, $rootScope, $timeout, al
 
   $scope.$on("$destroy", function () {
       $timeout.cancel($scope.timeout);
-      albumsFactory.disconnect();
   });
 
   function getAlbums() {
@@ -75,6 +67,47 @@ albumsApp.controller('RootController', function($scope, $rootScope, $timeout, al
       }, 30000);
     
   }
+
+  function getConnection() {
+      albumsFactory.connect(function (data) {
+          $timeout.cancel($scope.timeout);
+          console.log(data);
+          if (data.success === "true") {
+              if (data.albums && data.albums.length > 0) {
+                  $scope.Albums = jQuery.unique($scope.Albums.concat(data.albums));
+                  $rootScope.Albums = $scope.Albums;
+              }
+
+          }
+          else if (data.error === "wrongCredentials") {
+              missingSettings();
+          }
+          else {
+              $scope.error = true;
+          }
+          $scope.ready = true;
+      });
+  }
+
+  function removeConnection() {
+      albumsFactory.disconnect();
+  }
+
+  document.addEventListener("pause", onPause, false);
+
+  function onPause() {
+      removeConnection();
+  }
+
+  document.addEventListener("resume", onResume, false);
+
+  function onResume() {
+      getConnection();
+      getAlbums();
+
+  }
+
+
 });
 
 

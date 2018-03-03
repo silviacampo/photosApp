@@ -38,6 +38,7 @@ albumsApp.controller('SettingsController', function ($scope, $rootScope) {
         $rootScope.password = $scope.password;
         //$rootScope.email = $scope.email;
         //$rootScope.local = $scope.local;
+        $rootScope.refresh = true;
         window.location = "#/";
     }
 });

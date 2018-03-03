@@ -12,6 +12,10 @@ albumsApp.run(function ($window, $rootScope) {
             $rootScope.online = true;
         });
     }, false);
+
+    $rootScope.deviceReady = false;
+    console.log("deviceReady:" +$rootScope.deviceReady);
+
     function onDeviceReady() {
         if ($rootScope.online === false) {
             navigator.notification.alert(
@@ -21,6 +25,10 @@ albumsApp.run(function ($window, $rootScope) {
           'OK'                  // buttonName
       );
         }
+        $rootScope.$apply(function () {
+            $rootScope.deviceReady = true;
+            console.log("deviceReady:" +$rootScope.deviceReady);
+        });
     }
     function alertDismissed() {
         if (navigator.app) {
@@ -42,7 +50,7 @@ albumsApp.run(function ($window, $rootScope) {
     $rootScope.password = localStorage.getItem("password");
     $rootScope.httprootpath = "https://[ip]/photoalbum";
     $rootScope.wsrootpath = "wss://[ip]/wsphotoalbum/wsAlbums?u=[username]&p=[password]";
-    $rootScope.remoteip = "albums.silviacampo.com";
+    $rootScope.ip = "albums.silviacampo.com";
 
 
 
