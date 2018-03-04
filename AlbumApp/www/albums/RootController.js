@@ -18,7 +18,9 @@ albumsApp.controller('RootController', function($scope, $rootScope, $timeout, al
               }
               else {
                   if ($rootScope.refresh) {
-                      removeConnection();
+                      if (albumsFactory.isConnected()) {
+                          removeConnection();
+                      }
                       getConnection();
                       getAlbums();
                       $rootScope.refresh = false;
@@ -48,6 +50,15 @@ albumsApp.controller('RootController', function($scope, $rootScope, $timeout, al
     getAlbums();
   }
 
+  $scope.clickRefresh = function () {
+      console.log("clickRefresh");
+      $scope.Albums = [];
+      $scope.queryfrom = 0;
+      $scope.queryto = $scope.chunks;
+      getAlbums();
+      $scope.refresh = false;
+  }
+
   function missingSettings(){
       $rootScope.wrongCredentials = true;
       window.location = "#/settings";
@@ -59,6 +70,7 @@ albumsApp.controller('RootController', function($scope, $rootScope, $timeout, al
 
   function getAlbums() {
       albumsFactory.getAlbums($scope.queryfrom, $scope.queryto);
+      //$scope.ready = false;
       $scope.timeout = $timeout(function () {
           if ($scope.ready !== true) {
               $scope.error = true;
@@ -71,8 +83,8 @@ albumsApp.controller('RootController', function($scope, $rootScope, $timeout, al
   function getConnection() {
       albumsFactory.connect(function (data) {
           $timeout.cancel($scope.timeout);
-          console.log(data);
           if (data.success === "true") {
+              $rootScope.wrongCredentials = false;
               if (data.albums && data.albums.length > 0) {
                   $scope.Albums = jQuery.unique($scope.Albums.concat(data.albums));
                   $rootScope.Albums = $scope.Albums;
@@ -82,7 +94,10 @@ albumsApp.controller('RootController', function($scope, $rootScope, $timeout, al
           else if (data.error === "wrongCredentials") {
               missingSettings();
           }
-          else {
+          else if (data.refresh === "true") {
+              $scope.refresh = true;
+          }
+          else{
               $scope.error = true;
           }
           $scope.ready = true;

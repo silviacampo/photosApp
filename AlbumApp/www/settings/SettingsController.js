@@ -8,8 +8,8 @@ albumsApp.controller('SettingsController', function ($scope, $rootScope) {
     init();
 
     function init() {
-        $scope.username = localStorage.getItem("username");
-        $scope.password = localStorage.getItem("password");
+        $scope.username = localStorage.getItem("username") ? localStorage.getItem("username"): '';
+        $scope.password = localStorage.getItem("password") ? localStorage.getItem("password") : '';
         //$scope.email = localStorage.getItem("email");
         //$scope.local = localStorage.getItem("localip") ? localStorage.getItem("localip") : false;
         //!$scope.email ||
