@@ -1,4 +1,4 @@
-albumsApp.controller('RootController', function($scope, $rootScope, $timeout, albumsFactory, sharedDataEventHub) {
+albumsApp.controller('RootController', function($scope, $rootScope, $timeout, albumsFactory) {
 
   $scope.Albums = [];
   $scope.pageClass = 'page-home';

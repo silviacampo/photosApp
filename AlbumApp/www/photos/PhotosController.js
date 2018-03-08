@@ -2,9 +2,7 @@ albumsApp.controller('PhotosController', function ($scope, $rootScope, $routePar
     $scope.album = [];
     $scope.rootpath = $rootScope.rootpath;
     $scope.pageClass = 'page-detail';
-    //sharedDataEventHub.onChangeData($scope, function(data) {
-    //$scope.Albums = data;
-    //});
+
     $scope.Albums = $rootScope.Albums;
     //$scope.isObjectFit = Modernizr.objectfit;
     init();
