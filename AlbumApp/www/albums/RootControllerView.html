@@ -9,14 +9,17 @@
     </form>
   </nav>
   <div class="content">
+      <div id="overlay" ng-show="!ready">
+          <div class="loader">
+          </div>
+      </div>
     <ul class="table-view">
-      <li ng-show="!ready">
-        Receiving data...
-      </li>
-      <li ng-show="error">
+
+      
+      <li ng-show="ready && error">
         Error: Return later...
       </li>
-        <li ng-show="nointernet">
+        <li ng-show="ready && nointernet">
             Error: No Internet Connection.
         </li>
       <li class="table-view-cell media" ng-show="ready && !error" ng-repeat="album in Albums | filter:name">
@@ -26,7 +29,6 @@
        </a>
       </li>
       <a class="btn btn-block" id="morebtn" ng-show="ready && !error">More</a>
-<!--      <li class="table-view-divider">Recommended albums</li>-->
     </ul>
     
     

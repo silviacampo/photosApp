@@ -70,7 +70,7 @@ albumsApp.controller('RootController', function($scope, $rootScope, $timeout, al
 
   function getAlbums() {
       albumsFactory.getAlbums($scope.queryfrom, $scope.queryto);
-      //$scope.ready = false;
+      $scope.ready = false;
       $scope.timeout = $timeout(function () {
           if ($scope.ready !== true) {
               $scope.error = true;
@@ -82,10 +82,10 @@ albumsApp.controller('RootController', function($scope, $rootScope, $timeout, al
 
   function getConnection() {
       albumsFactory.connect(function (data) {
-          $timeout.cancel($scope.timeout);
           if (data.success === "true") {
               $rootScope.wrongCredentials = false;
               if (data.albums && data.albums.length > 0) {
+                  $timeout.cancel($scope.timeout);
                   $scope.Albums = jQuery.unique($scope.Albums.concat(data.albums));
                   $rootScope.Albums = $scope.Albums;
               }
